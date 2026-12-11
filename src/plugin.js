@@ -5,7 +5,6 @@ import {
     roundRectPath,
     formatTime,
     drawCoverPlaceholder,
-    extractAccentColor,
     drawScrollingText,
     advanceMarquee
 } from "./utils";
@@ -109,6 +108,10 @@ monitor.on("session-timeline-changed", (appId) => {
     if (!mediaData.sessionId || mediaData.sessionId === appId) {
         scheduleMediaUpdate(appId, 30);
     }
+});
+
+monitor.on("current-session-changed", (appId) => {
+    scheduleMediaUpdate(appId, 150);
 });
 
 async function updateMediaState(retryCount = 0) {
@@ -497,6 +500,52 @@ async function renderMediaWidget(serialNumber, key) {
     }
 }
 
+function extractAccentColor(img) {
+    try {
+        const sampleCanvas = createCanvas(16, 16);
+        const sampleCtx = sampleCanvas.getContext("2d");
+        sampleCtx.drawImage(img, 0, 0, 16, 16);
+
+        const data = sampleCtx.getImageData(0, 0, 16, 16).data;
+        let bestColor = null;
+        let maxScore = -1;
+
+        for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const delta = max - min;
+            const brightness = (r + g + b) / 3;
+
+            if (brightness < 25 || brightness > 235) continue;
+
+            const score = delta * 1.5 + brightness * 0.3;
+
+            if (score > maxScore) {
+                maxScore = score;
+                bestColor = { r, g, b };
+            }
+        }
+
+        if (!bestColor) {
+            return { r: 65, g: 65, b: 65 };
+        }
+
+        const dimFactor = 0.42;
+
+        return {
+            r: Math.round(bestColor.r * dimFactor),
+            g: Math.round(bestColor.g * dimFactor),
+            b: Math.round(bestColor.b * dimFactor)
+        };
+    } catch {
+        return null;
+    }
+}
+
 function applyUpdatedKeys(payload) {
     if (payload.keys && Array.isArray(payload.keys)) {
         device.keys = payload.keys;
@@ -513,7 +562,7 @@ function applyUpdatedKeys(payload) {
     lastPlayPauseState = null;
 }
 
-// Handle Play/Pause key press on Flexbar
+// Handle buttons key press on Flexbar
 plugin.on("plugin.data", (payload) => {
     const key = payload?.data?.key;
 

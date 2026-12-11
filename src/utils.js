@@ -72,52 +72,6 @@ function drawCoverPlaceholder(ctx, x, y, size, radius) {
     ctx.restore();
 }
 
-function extractAccentColor(img) {
-    try {
-        const sampleCanvas = createCanvas(16, 16);
-        const sampleCtx = sampleCanvas.getContext("2d");
-        sampleCtx.drawImage(img, 0, 0, 16, 16);
-
-        const data = sampleCtx.getImageData(0, 0, 16, 16).data;
-        let bestColor = null;
-        let maxScore = -1;
-
-        for (let i = 0; i < data.length; i += 4) {
-            const r = data[i];
-            const g = data[i + 1];
-            const b = data[i + 2];
-
-            const max = Math.max(r, g, b);
-            const min = Math.min(r, g, b);
-            const delta = max - min;
-            const brightness = (r + g + b) / 3;
-
-            if (brightness < 25 || brightness > 235) continue;
-
-            const score = delta * 1.5 + brightness * 0.3;
-
-            if (score > maxScore) {
-                maxScore = score;
-                bestColor = { r, g, b };
-            }
-        }
-
-        if (!bestColor) {
-            return { r: 65, g: 65, b: 65 };
-        }
-
-        const dimFactor = 0.42;
-
-        return {
-            r: Math.round(bestColor.r * dimFactor),
-            g: Math.round(bestColor.g * dimFactor),
-            b: Math.round(bestColor.b * dimFactor)
-        };
-    } catch {
-        return null;
-    }
-}
-
 const MARQUEE_SEPARATOR = "     •     ";
 const MARQUEE_STEP_PX = 4;
 
@@ -226,4 +180,4 @@ function advanceMarquee(mediaData, marqueeState, fonts, ctx, key) {
     return needsRedraw;
 }
 
-export { toggleMediaPlayback, roundRectPath, formatTime, drawCoverPlaceholder, extractAccentColor, drawScrollingText, advanceMarquee };
+export { toggleMediaPlayback, roundRectPath, formatTime, drawCoverPlaceholder, drawScrollingText, advanceMarquee };

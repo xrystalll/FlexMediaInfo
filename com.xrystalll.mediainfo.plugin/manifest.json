@@ -31,46 +31,46 @@
             "icon": "mdi mdi-music-circle-outline"
         },
         "children": [
-          {
-              "title": "$Designer.Title",
-              "tip": "$Designer.Tip",
-              "cid": "com.xrystalll.mediainfo.page",
-              "config": {
-                  "keyType": "default",
-                  "clickable": false,
-                  "platform": [
-                      "windows"
-                  ]
-              },
-              "flags": [
-                "disable-fg",
-                "disable-bg-styles"
-              ],
-              "style": {
-                  "bgColor": "#000",
-                  "icon": "mdi mdi-motion-play-outline",
-                  "width": 600
-              },
-              "data": {}
-          },
-          {
-              "title": "$Designer.PlayPauseTitle",
-              "tip": "$Designer.PlayPauseTip",
-              "cid": "com.xrystalll.mediainfo.playpause",
-              "config": {
-                  "keyType": "default",
-                  "clickable": true,
-                  "platform": [
-                      "windows"
-                  ]
-              },
-              "style": {
-                  "bgColor": "#212121",
-                  "icon": "mdi mdi-play",
-                  "width": 120
-              },
-              "data": {}
-          }
+            {
+                "title": "$Designer.Title",
+                "tip": "$Designer.Tip",
+                "cid": "com.xrystalll.mediainfo.page",
+                "config": {
+                    "keyType": "default",
+                    "clickable": false,
+                    "platform": [
+                        "windows"
+                    ]
+                },
+                "flags": [
+                    "disable-fg",
+                    "disable-bg-styles"
+                ],
+                "style": {
+                    "bgColor": "#000",
+                    "icon": "mdi mdi-motion-play-outline",
+                    "width": 600
+                },
+                "data": {}
+            },
+            {
+                "title": "$Designer.PlayPauseTitle",
+                "tip": "$Designer.PlayPauseTip",
+                "cid": "com.xrystalll.mediainfo.playpause",
+                "config": {
+                    "keyType": "default",
+                    "clickable": true,
+                    "platform": [
+                        "windows"
+                    ]
+                },
+                "style": {
+                    "bgColor": "#212121",
+                    "icon": "mdi mdi-play",
+                    "width": 120
+                },
+                "data": {}
+            }
         ]
     },
     "local": {
